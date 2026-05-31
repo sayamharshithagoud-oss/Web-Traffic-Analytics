@@ -1,0 +1,20 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load data
+df = pd.read_csv("web_traffic.csv")
+
+# Most visited pages
+page_views = df['Page'].value_counts()
+print(page_views)
+
+# Average session duration
+avg_duration = df['Session_Duration'].mean()
+print("Average Session Duration:", avg_duration)
+
+# Plot page views
+page_views.plot(kind='bar')
+plt.title("Most Visited Pages")
+plt.xlabel("Pages")
+plt.ylabel("Views")
+plt.show()
